@@ -1,6 +1,6 @@
 # Tic-Tac-Toe (Java)
 
-A simple, two-player console-based Tic-Tac-Toe game written in Java. 
+A simple, two-player command-line Tic-Tac-Toe game written in Java. 
 
 Note: I wrote the Java code 100% from scratch without the use of AI (though this README file was AI-generated).
 
