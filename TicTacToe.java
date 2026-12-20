@@ -79,6 +79,7 @@ class TicTacToe
                 c=s.nextInt();
                 if(ob.fill(x,c)==false)
                 {
+                    System.out.println("Error: Invalid co-ordinates");
                     i--;
                 }
             }
@@ -89,6 +90,7 @@ class TicTacToe
                 c=s.nextInt();
                 if(ob.fill(o,c)==false)
                 {
+                    System.out.println("Error: Invalid co-ordinates");
                     i--;
                 }
             }
@@ -96,19 +98,21 @@ class TicTacToe
     }
     boolean fill(String a, int b)
     {
-        boolean z=true;
         int j=b%10;
         int i=b/10;
+        if (i<0 || i>2 || j<0 || j>2)
+        {
+            return false;
+        }
         if(!grd[i][j].equals("x") && !grd[i][j].equals("o"))
         {
             grd[i][j]=a;
             return true;
         }
-        if(grd[i][j].equals("x") || grd[i][j].equals("o"))
+        else
         {
-            z=false;
+            return false;
         }
-        return z;
     }
     void reset()
     {
