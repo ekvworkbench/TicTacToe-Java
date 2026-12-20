@@ -1,0 +1,201 @@
+//This code was NOT written by AI
+
+import java.util.Scanner;
+class TicTacToe
+{
+    String[][] grd=new String[3][3];
+    static String x="x";
+    static String o="o";
+    public static void main(String args[])
+    {
+        System.out.println("Welcome to TicTacToe!\n");
+        m();
+        Scanner s=new Scanner (System.in);
+        String choice;
+        System.out.println("\n\nWould you like to play again?");
+        choice=s.nextLine();
+        while(choice.equals("yes") || choice.equals("Yes") || choice.equals("sure") || choice.equals("Sure") || choice.equals("yup"))
+        {
+            System.out.println("\n");
+            m();
+            System.out.println("\n\nWould you like to play again?");
+            choice=s.nextLine();
+        }
+    }
+    public static void m()
+    {
+        TicTacToe ob=new TicTacToe();
+        Scanner s=new Scanner (System.in);
+        System.out.print("Enter name of player x: ");
+        String x1=s.nextLine();
+        System.out.println("\n");
+        System.out.print("Enter name of player o: ");
+        String y1=s.nextLine();
+        int c;
+        ob.reset();
+        System.out.print("\n");
+        ob.print();
+        System.out.println("\n");
+        System.out.println("To enter 'x' or 'o', type in the co-ordinates of the cell.");
+        System.out.print("Example: for (1,2), just enter 12");
+        System.out.println("\n");
+        System.out.print("Enter the name of the first player: ");
+        String k=s.nextLine();
+        String gm;
+        int k2;
+        if(k.equals(x1))
+        {
+            k2=0;
+        }
+        else
+        {
+            k2=1;
+        }
+        for(int i=k2; i<=10; i++)
+        {
+            System.out.print("\n");
+            ob.print();
+            System.out.println("\n");
+            gm=ob.gameover();
+            if(gm.equals("d"))
+            {
+                System.out.println("IT'S A TIE!");
+                break;
+            }
+            else if(gm.equals("x"))
+            {
+                System.out.println(x1+" WINS!");
+                break;
+            }
+            else if(gm.equals("o"))
+            {
+                System.out.println(y1+" WINS!");
+                break;
+            }
+            if(i%2==0)
+            {
+                System.out.println("Player: "+x1);
+                System.out.print("Enter co-ordinates: ");
+                c=s.nextInt();
+                if(ob.fill(x,c)==false)
+                {
+                    i--;
+                }
+            }
+            else
+            {
+                System.out.println("Player: "+y1);
+                System.out.print("Enter co-ordinates: ");
+                c=s.nextInt();
+                if(ob.fill(o,c)==false)
+                {
+                    i--;
+                }
+            }
+        }
+    }
+    boolean fill(String a, int b)
+    {
+        boolean z=true;
+        int j=b%10;
+        int i=b/10;
+        if(!grd[i][j].equals("x") && !grd[i][j].equals("o"))
+        {
+            grd[i][j]=a;
+            return true;
+        }
+        if(grd[i][j].equals("x") || grd[i][j].equals("o"))
+        {
+            z=false;
+        }
+        return z;
+    }
+    void reset()
+    {
+        int j, i;
+        for(i=0; i<3; i++)
+        {
+            for(j=0; j<3; j++)
+            {
+                grd[i][j]="("+i+","+j+")";
+            }
+        }
+    }
+    void print()
+    {
+        int j, i;
+        for(i=0; i<3; i++)
+        {
+            for(j=0; j<3; j++)
+            {
+                System.out.print(grd[i][j]+"\t");
+            }
+            System.out.println();
+        }
+    }
+    String gameover()
+    {
+        String g="d";
+        g=win();
+        if(!g.equals("d"))
+        {
+            return g;
+        }
+        int j, i;
+        for(i=0; i<3; i++)
+        {
+            for(j=0; j<3; j++)
+            {
+                if(!grd[i][j].equals("o") && !grd[i][j].equals("x"))
+                {
+                    g="n";
+                    break;
+                }
+            }
+            if(g.equals("n"))
+            {
+                break;
+            }
+        }
+        return g;
+    }
+    String win()
+    {
+        String w="d";
+        int j, i;
+        for(i=0; i<3; i++)
+        {
+            if(grd[i][0].equals(grd[i][1]) && grd[i][1].equals(grd[i][2]))
+            {
+                w=grd[i][0];
+                break;
+            }
+        }
+        if(w.equals("d"))
+        {
+            for(j=0; j<3; j++)
+            {
+                if(grd[0][j].equals(grd[1][j]) && grd[1][j].equals(grd[2][j]))
+                {
+                    w=grd[0][j];
+                    break;
+                }
+            }
+        }
+        if(w.equals("d"))
+        {
+            if(grd[0][0].equals(grd[1][1]) && grd[1][1].equals(grd[2][2]))
+            {
+                w=grd[0][0];
+            }
+        }
+        if(w.equals("d"))
+        {
+            if(grd[2][0].equals(grd[1][1]) && grd[1][1].equals(grd[0][2]))
+            {
+                w=grd[2][0];
+            }
+        }
+        return w;
+    }
+}
