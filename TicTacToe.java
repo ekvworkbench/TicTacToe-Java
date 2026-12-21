@@ -31,6 +31,12 @@ class TicTacToe
         System.out.println("\n");
         System.out.print("Enter name of player o: ");
         String y1=s.nextLine();
+        while (x1.equalsIgnoreCase(y1))
+        {
+            System.out.println("ERROR: A different name for player o is needed!");
+            System.out.print("Enter name of player o: ");
+            y1=s.nextLine();
+        }
         int c;
         ob.reset();
         System.out.print("\n");
@@ -43,7 +49,13 @@ class TicTacToe
         String k=s.nextLine();
         String gm;
         int k2;
-        if(k.equals(x1))
+        while (!k.equalsIgnoreCase(x1) && !k.equalsIgnoreCase(y1))
+        {
+            System.out.println("ERROR: Invalid player name!");
+            System.out.print("Enter the name of the first player: ");
+            k=s.nextLine();
+        }
+        if(k.equalsIgnoreCase(x1))
         {
             k2=0;
         }
@@ -79,7 +91,7 @@ class TicTacToe
                 c=s.nextInt();
                 if(ob.fill(x,c)==false)
                 {
-                    System.out.println("Error: Invalid co-ordinates");
+                    System.out.println("ERROR: Invalid co-ordinates");
                     i--;
                 }
             }
@@ -90,7 +102,7 @@ class TicTacToe
                 c=s.nextInt();
                 if(ob.fill(o,c)==false)
                 {
-                    System.out.println("Error: Invalid co-ordinates");
+                    System.out.println("ERROR: Invalid co-ordinates");
                     i--;
                 }
             }
