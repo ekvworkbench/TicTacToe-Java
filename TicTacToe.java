@@ -14,7 +14,7 @@ class TicTacToe
         String choice;
         System.out.println("\n\nWould you like to play again?");
         choice=s.nextLine();
-        while(choice.equals("yes") || choice.equals("Yes") || choice.equals("sure") || choice.equals("Sure") || choice.equals("yup"))
+        while(choice.equalsIgnoreCase("yes")  || choice.equals("1"))
         {
             System.out.println("\n");
             m();
