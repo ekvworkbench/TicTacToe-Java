@@ -6,6 +6,11 @@ class TicTacToe
     String[][] grd=new String[3][3];
     static String x="x";
     static String o="o";
+    static String[] players=new String[10];
+    static int[] wins=new int[10];
+    static int[] losses=new int[10];
+    static int[] ties=new int[10];
+    static int num=0;
     public static void main(String args[])
     {
         System.out.println("Welcome to TicTacToe!\n");
@@ -72,16 +77,19 @@ class TicTacToe
             if(gm.equals("d"))
             {
                 System.out.println("IT'S A TIE!");
+                ob.updateStats(x1,y1,0);//0 for tie
                 break;
             }
             else if(gm.equals("x"))
             {
                 System.out.println(x1+" WINS!");
+                ob.updateStats(x1,y1,1);
                 break;
             }
             else if(gm.equals("o"))
             {
                 System.out.println(y1+" WINS!");
+                ob.updateStats(x1,y1,2);
                 break;
             }
             if(i%2==0)
@@ -213,5 +221,39 @@ class TicTacToe
             }
         }
         return w;
+    }
+    void updateStats(String p1,String p2, int winner)
+    {
+        int i = playerIndex(p1);
+        int j = playerIndex(p2);
+        if(winner==1)
+        {
+            wins[i]=wins[i]+1;
+            losses[j]=losses[j]+1;
+        }
+        else if (winner==2)
+        {
+            wins[j]=wins[j]+1;
+            losses[i]=losses[i]+1;
+        }
+        else
+        {
+            ties[i]=ties[i]+1;
+            ties[j]=ties[j]+1;
+        }
+    }
+    int playerIndex(String p)
+    {
+        int i;
+        for(i=0; i<num; i++)
+        {
+            if (players[i].equals(p))
+            {
+                return i;
+            }
+        }
+        num=num+1;
+        players[i]=p;
+        return i;
     }
 }
