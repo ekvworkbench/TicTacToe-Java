@@ -251,13 +251,13 @@ class TicTacToe
         int i;
         for(i=0; i<num; i++)
         {
-            if (players[i].equals(p))
+            if (players[i].equalsIgnoreCase(p))
             {
                 return i;
             }
         }
         num=num+1;
-        players[i]=p;
+        players[i]=p.toLowerCase();
         return i;
     }
     static void displayStats()
