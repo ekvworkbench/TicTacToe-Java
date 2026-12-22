@@ -11,11 +11,11 @@ class TicTacToe
     static int[] losses=new int[250];
     static int[] ties=new int[250];
     static int num=0;
+    static Scanner s=new Scanner (System.in);
     public static void main(String args[])
     {
         System.out.println("Welcome to TicTacToe!\n");
         m();
-        Scanner s=new Scanner (System.in);
         System.out.println("\n\nOverall Stats:\n");
         displayStats();
         String choice;
@@ -34,7 +34,6 @@ class TicTacToe
     public static void m()
     {
         TicTacToe ob=new TicTacToe();
-        Scanner s=new Scanner (System.in);
         System.out.print("Enter name of player x: ");
         String x1=s.nextLine();
         x1=x1.trim();
