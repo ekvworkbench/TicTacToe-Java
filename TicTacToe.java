@@ -16,7 +16,7 @@ class TicTacToe
         System.out.println("Welcome to TicTacToe!\n");
         m();
         Scanner s=new Scanner (System.in);
-        System.out.println("\n\n Stats:\n");
+        System.out.println("\n\nStats:\n");
         displayStats();
         String choice;
         System.out.println("\n\nWould you like to play again?");
@@ -25,7 +25,7 @@ class TicTacToe
         {
             System.out.println("\n");
             m();
-            System.out.println("\n\n Stats\n:");
+            System.out.println("\n\n Stats:\n");
             displayStats();
             System.out.println("\n\nWould you like to play again?");
             choice=s.nextLine();
@@ -262,10 +262,10 @@ class TicTacToe
     }
     static void displayStats()
     {
-        System.out.println("NAME OF PLAYER  ;  WINS  ;  LOSSES  ;  TIES");
+        System.out.println("NAME OF PLAYER:\t\t[WINS ; LOSSES ; TIES]\n");
         for(int i=0; i<num; i++)
         {
-            System.out.println(players[i]+"     ;  "+wins[i]+"  ;  "+losses[i]+"  ;  "+ties[i]);
+            System.out.println(players[i]+":                ["+wins[i]+" ; "+losses[i]+" ; "+ties[i]+"]");
         }
     }
 }
