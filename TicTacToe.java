@@ -110,7 +110,14 @@ class TicTacToe
             {
                 System.out.println("Player: "+x1);
                 System.out.print("Enter co-ordinates: ");
-                c=s.nextInt();
+                String co=s.nextLine().trim();
+                while(!ob.isDigits(co) || co.length()!=2)
+                {
+                    System.out.println("ERROR: 2 digit integer input required!");
+                    System.out.print("Enter co-ordinates: ");
+                    co=s.nextLine().trim();
+                }
+                c=Integer.parseInt(co);
                 if(ob.fill(x,c)==false)
                 {
                     System.out.println("ERROR: Invalid co-ordinates");
@@ -121,7 +128,14 @@ class TicTacToe
             {
                 System.out.println("Player: "+y1);
                 System.out.print("Enter co-ordinates: ");
-                c=s.nextInt();
+                String co=s.nextLine().trim();
+                while(!ob.isDigits(co) || co.length()!=2)
+                {
+                    System.out.println("ERROR: 2 digit integer input required!");
+                    System.out.print("Enter co-ordinates: ");
+                    co=s.nextLine().trim();
+                }
+                c=Integer.parseInt(co);
                 if(ob.fill(o,c)==false)
                 {
                     System.out.println("ERROR: Invalid co-ordinates");
@@ -291,5 +305,22 @@ class TicTacToe
         {
             System.out.println(s);
         }
+    }
+    boolean isDigits(String st)
+    {
+        if (st.length()==0)
+        {
+            return false;
+        }
+        boolean D=true;
+        for (int i=0; i<st.length(); i++)
+        {
+            if(!Character.isDigit(st.charAt(i)))
+            {
+                D=false;
+                break;
+            }
+        }
+        return D;
     }
 }
