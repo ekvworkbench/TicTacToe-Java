@@ -6,10 +6,10 @@ class TicTacToe
     String[][] grd=new String[3][3];
     static String x="x";
     static String o="o";
-    static String[] players=new String[10];
-    static int[] wins=new int[10];
-    static int[] losses=new int[10];
-    static int[] ties=new int[10];
+    static String[] players=new String[250];
+    static int[] wins=new int[250];
+    static int[] losses=new int[250];
+    static int[] ties=new int[250];
     static int num=0;
     public static void main(String args[])
     {
