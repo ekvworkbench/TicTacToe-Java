@@ -2,7 +2,7 @@
 
 A simple, two-player command-line Tic-Tac-Toe game written in Java.
 
-Note: I wrote and fixed the Java code 100% from scratch on my own (though I used AI to help spot bugs and generate this README file).
+NOTE: I wrote and fixed the Java code 100% from scratch on my own (though I used AI to help spot bugs and generate this README file).
 
 ## Features
 * Custom player names for `x` and `o` (prevents blank or duplicate names)
