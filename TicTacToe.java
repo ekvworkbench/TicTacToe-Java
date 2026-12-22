@@ -20,7 +20,7 @@ class TicTacToe
         displayStats();
         String choice;
         System.out.println("\n\nWould you like to play again?");
-        choice=s.nextLine();
+        choice=s.nextLine().trim();
         while(choice.equalsIgnoreCase("yes")  || choice.equals("1"))
         {
             System.out.println("\n");
@@ -28,7 +28,7 @@ class TicTacToe
             System.out.println("\n\nOverall Stats:\n");
             displayStats();
             System.out.println("\n\nWould you like to play again?");
-            choice=s.nextLine();
+            choice=s.nextLine().trim();
         }
     }
     public static void m()
@@ -37,14 +37,24 @@ class TicTacToe
         Scanner s=new Scanner (System.in);
         System.out.print("Enter name of player x: ");
         String x1=s.nextLine();
+        x1=x1.trim();
+        while (x1.length()==0)
+        {
+            System.out.println("ERROR: Name cannot be blank!");
+            System.out.print("Enter name of player x: ");
+            x1=s.nextLine();
+            x1=x1.trim();
+        }
         System.out.println("\n");
         System.out.print("Enter name of player o: ");
         String y1=s.nextLine();
-        while (x1.equalsIgnoreCase(y1))
+        y1=y1.trim();
+        while (x1.equalsIgnoreCase(y1) || y1.length()==0)
         {
-            System.out.println("ERROR: A different name for player o is needed!");
+            System.out.println("ERROR: A different name for player o is needed! / Name cannot be blank!");
             System.out.print("Enter name of player o: ");
             y1=s.nextLine();
+            y1=y1.trim();
         }
         int c;
         ob.reset();
@@ -55,14 +65,14 @@ class TicTacToe
         System.out.print("Example: for (1,2), just enter 12");
         System.out.println("\n");
         System.out.print("Enter the name of the first player: ");
-        String k=s.nextLine();
+        String k=s.nextLine().trim();
         String gm;
         int k2;
         while (!k.equalsIgnoreCase(x1) && !k.equalsIgnoreCase(y1))
         {
             System.out.println("ERROR: Invalid player name!");
             System.out.print("Enter the name of the first player: ");
-            k=s.nextLine();
+            k=s.nextLine().trim();
         }
         if(k.equalsIgnoreCase(x1))
         {
@@ -261,7 +271,7 @@ class TicTacToe
         {
             System.out.print("Oops! We ran into a problem. ");
             System.out.println("(ERROR: Player limit exceeded!)");
-            System.out.println("Increase the limit and try again.)");
+            System.out.println("Increase the limit and try again.");
             System.exit(0);
         }
         players[i]=p.toLowerCase();
