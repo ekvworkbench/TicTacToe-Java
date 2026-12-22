@@ -16,7 +16,7 @@ class TicTacToe
         System.out.println("Welcome to TicTacToe!\n");
         m();
         Scanner s=new Scanner (System.in);
-        System.out.println("\n\nStats:\n");
+        System.out.println("\n\nOverall Stats:\n");
         displayStats();
         String choice;
         System.out.println("\n\nWould you like to play again?");
@@ -25,7 +25,7 @@ class TicTacToe
         {
             System.out.println("\n");
             m();
-            System.out.println("\n\n Stats:\n");
+            System.out.println("\n\nOverall Stats:\n");
             displayStats();
             System.out.println("\n\nWould you like to play again?");
             choice=s.nextLine();
@@ -80,19 +80,19 @@ class TicTacToe
             gm=ob.gameover();
             if(gm.equals("d"))
             {
-                System.out.println("IT'S A TIE!");
+                ob.nPrint("IT'S A TIE!",25);
                 ob.updateStats(x1,y1,0);//0 for tie
                 break;
             }
             else if(gm.equals("x"))
             {
-                System.out.println(x1+" WINS!");
+                ob.nPrint(x1+" WINS!",25);
                 ob.updateStats(x1,y1,1);
                 break;
             }
             else if(gm.equals("o"))
             {
-                System.out.println(y1+" WINS!");
+                ob.nPrint(y1+" WINS!",25);
                 ob.updateStats(x1,y1,2);
                 break;
             }
@@ -266,6 +266,13 @@ class TicTacToe
         for(int i=0; i<num; i++)
         {
             System.out.println(players[i]+":                ["+wins[i]+" ; "+losses[i]+" ; "+ties[i]+"]");
+        }
+    }
+    void nPrint(String s, int n)
+    {
+        for(int i=1; i<=n; i++)
+        {
+            System.out.println(s);
         }
     }
 }
