@@ -257,6 +257,13 @@ class TicTacToe
             }
         }
         num=num+1;
+        if (num>250)
+        {
+            System.out.print("Oops! We ran into a problem. ");
+            System.out.println("(ERROR: Player limit exceeded!)");
+            System.out.println("Increase the limit and try again.)");
+            System.exit(0);
+        }
         players[i]=p.toLowerCase();
         return i;
     }
